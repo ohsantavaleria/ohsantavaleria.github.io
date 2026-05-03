@@ -1,0 +1,781 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Valeria Nechay — CV</title>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&family=Outfit:wght@400;600;700;800&display=swap');
+
+    :root {
+      --bg: #f8fafc;
+      --surface: #ffffff;
+      --border: #e2e8f0;
+      --accent-1: #3b82f6;
+      --accent-2: #06b6d4;
+      --accent-green: #4A5620;
+      --text-main: #0f172a;
+      --text-dim: #64748b;
+      --shadow-sm: 0 4px 12px -2px rgba(0, 0, 0, 0.06);
+      --shadow-md: 0 10px 30px -5px rgba(0, 0, 0, 0.08);
+      --radius: 24px;
+      --radius-lg: 36px;
+    }
+
+    *, *::before, *::after { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: 'Inter', sans-serif;
+      background: var(--bg);
+      color: var(--text-main);
+      line-height: 1.7;
+    }
+
+    /* ── HEADER ── */
+    .page-header {
+      background: var(--surface);
+      border-bottom: 1px solid var(--border);
+      padding: 56px 48px 48px;
+      display: flex;
+      align-items: flex-start;
+      justify-content: space-between;
+      gap: 40px;
+      flex-wrap: wrap;
+    }
+
+    .header-name h1 {
+      font-family: 'Outfit', sans-serif;
+      font-size: clamp(2.8rem, 6vw, 4.5rem);
+      font-weight: 800;
+      line-height: 1.0;
+      letter-spacing: -2px;
+      color: var(--text-main);
+      margin-bottom: 12px;
+    }
+
+    .header-name h1 span {
+      background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+      -webkit-background-clip: text;
+      background-clip: text;
+      -webkit-text-fill-color: transparent;
+    }
+
+    .header-role {
+      font-size: 1.05rem;
+      font-weight: 500;
+      color: var(--text-dim);
+      text-transform: uppercase;
+      letter-spacing: 3px;
+    }
+
+    .header-contact {
+      display: flex;
+      flex-direction: row;
+      gap: 12px;
+      align-items: center;
+      padding-top: 8px;
+    }
+
+    .contact-link {
+      display: flex;
+      text-decoration: none;
+      transition: opacity 0.2s, transform 0.2s;
+    }
+
+    .contact-link:hover { opacity: 0.75; transform: translateY(-2px); }
+
+    .contact-icon {
+      width: 40px;
+      height: 40px;
+      background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+      border-radius: 10px;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: #fff;
+    }
+
+    .contact-icon svg {
+      width: 20px;
+      height: 20px;
+      fill: currentColor;
+    }
+
+    /* ── LAYOUT ── */
+    .page-body {
+      max-width: 1080px;
+      margin: 0 auto;
+      padding: 48px 48px 80px;
+      display: grid;
+      grid-template-columns: 1fr 300px;
+      gap: 32px;
+      align-items: start;
+    }
+
+    .main-col { display: flex; flex-direction: column; gap: 48px; }
+    .side-col  { display: flex; flex-direction: column; gap: 24px; }
+
+    /* ── SECTION HEADERS ── */
+    .section-label {
+      font-size: 0.75rem;
+      font-weight: 700;
+      letter-spacing: 4px;
+      text-transform: uppercase;
+      color: var(--accent-2);
+      margin-bottom: 8px;
+      display: block;
+    }
+
+    .section-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.6rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 20px;
+    }
+
+    /* ── SUMMARY ── */
+    .summary-card {
+      padding: 0;
+    }
+
+    .summary-card p {
+      font-size: 1.05rem;
+      color: var(--text-main);
+      line-height: 1.85;
+      font-weight: 300;
+    }
+
+    .summary-card p + p {
+      margin-top: 14px;
+    }
+
+    .summary-card strong {
+      font-weight: 600;
+      color: var(--accent-1);
+    }
+
+    /* ── EXPERIENCE CARDS ── */
+    .experience-stack {
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+    }
+
+    .job-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 32px;
+      box-shadow: var(--shadow-sm);
+      transition: all 0.4s cubic-bezier(0.23, 1, 0.32, 1);
+      position: relative;
+    }
+
+    .job-card:hover {
+      border-color: rgba(59, 130, 246, 0.25);
+      box-shadow: var(--shadow-md);
+      transform: translateY(-3px);
+    }
+
+    .job-top {
+      display: flex;
+      justify-content: space-between;
+      align-items: flex-start;
+      gap: 16px;
+      margin-bottom: 16px;
+      flex-wrap: wrap;
+    }
+
+    .job-title {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1.2rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 4px;
+    }
+
+    .job-company {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--accent-1);
+    }
+
+    .job-date {
+      font-size: 0.8rem;
+      font-weight: 700;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      padding: 6px 14px;
+      border-radius: 100px;
+      color: var(--text-dim);
+      white-space: nowrap;
+      flex-shrink: 0;
+    }
+
+    .job-bullets {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+    }
+
+    .job-bullets li {
+      font-size: 0.95rem;
+      color: var(--text-dim);
+      line-height: 1.6;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .job-bullets li::before {
+      content: '→';
+      color: var(--accent-1);
+      font-weight: 700;
+      flex-shrink: 0;
+      margin-top: 1px;
+    }
+
+    /* ── ACHIEVEMENTS DROPDOWN ── */
+    .achievements {
+      margin-top: 16px;
+      border-top: 1px solid var(--border);
+      padding-top: 14px;
+    }
+
+    .achievements summary {
+      font-size: 0.78rem;
+      font-weight: 700;
+      letter-spacing: 2px;
+      text-transform: uppercase;
+      color: var(--accent-2);
+      cursor: pointer;
+      list-style: none;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      user-select: none;
+      transition: opacity 0.2s;
+    }
+
+    .achievements summary:hover { opacity: 0.75; }
+    .achievements summary::-webkit-details-marker { display: none; }
+    .achievements summary::marker { display: none; }
+
+    .achievements summary::before {
+      content: '▸';
+      transition: transform 0.2s;
+      display: inline-block;
+    }
+
+    .achievements[open] summary::before {
+      transform: rotate(90deg);
+    }
+
+    .achievement-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      margin-top: 12px;
+    }
+
+    .achievement-list li {
+      font-size: 0.95rem;
+      color: var(--text-dim);
+      line-height: 1.6;
+      display: flex;
+      gap: 10px;
+      align-items: flex-start;
+    }
+
+    .achievement-list li::before {
+      content: '★';
+      color: var(--accent-2);
+      font-size: 0.8rem;
+      flex-shrink: 0;
+      margin-top: 2px;
+    }
+
+    .achievement-list strong {
+      font-weight: 700;
+      color: var(--text-main);
+    }
+
+    /* ── SIDE CARDS ── */
+    .side-card {
+      background: var(--surface);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 28px;
+      box-shadow: var(--shadow-sm);
+    }
+
+    .side-card .section-title {
+      font-size: 1.1rem;
+      margin-bottom: 16px;
+    }
+
+    /* Skills pills */
+    .pill-cloud {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+    }
+
+    .pill {
+      font-size: 0.8rem;
+      font-weight: 500;
+      padding: 6px 14px;
+      border-radius: 100px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text-main);
+      line-height: 1;
+    }
+
+    .pill.accent {
+      background: linear-gradient(135deg, var(--accent-1), var(--accent-2));
+      color: #fff;
+      border-color: transparent;
+    }
+
+    /* Languages */
+    .lang-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .lang-item {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .lang-name {
+      font-size: 0.9rem;
+      font-weight: 600;
+      color: var(--text-main);
+    }
+
+    .lang-level {
+      font-size: 0.75rem;
+      font-weight: 600;
+      text-transform: uppercase;
+      letter-spacing: 1px;
+      padding: 3px 10px;
+      border-radius: 100px;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text-dim);
+    }
+
+    .lang-level.native {
+      background: var(--bg);
+      color: var(--text-dim);
+      border-color: var(--border);
+    }
+
+    /* Cert list */
+    .cert-list {
+      list-style: none;
+      display: flex;
+      flex-direction: column;
+      gap: 10px;
+    }
+
+    .cert-list li {
+      font-size: 0.88rem;
+      color: var(--text-dim);
+      display: flex;
+      gap: 8px;
+      align-items: flex-start;
+    }
+
+    .cert-list li::before {
+      content: '✓';
+      color: var(--accent-2);
+      font-weight: 700;
+      flex-shrink: 0;
+    }
+
+    /* Education card */
+    .edu-card {
+      padding: 0;
+    }
+
+    .edu-degree {
+      font-family: 'Outfit', sans-serif;
+      font-size: 1rem;
+      font-weight: 700;
+      color: var(--text-main);
+      margin-bottom: 4px;
+      line-height: 1.3;
+    }
+
+    .edu-school {
+      font-size: 0.88rem;
+      color: var(--accent-1);
+      font-weight: 600;
+      margin-bottom: 4px;
+    }
+
+    .edu-year {
+      font-size: 0.8rem;
+      color: var(--text-dim);
+    }
+
+    /* ── PRINT ── */
+    @media print {
+      @page { margin: 1.2cm 1.4cm; size: A4; }
+
+      * { -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important; }
+
+      body { background: #fff !important; }
+
+      /* ── Header compact ── */
+      .page-header {
+        padding: 16px 0 12px;
+        border-bottom: 1px solid var(--border) !important;
+      }
+
+      .header-name h1 { font-size: 2.6rem; margin-bottom: 4px; }
+      .header-role { font-size: 0.85rem; letter-spacing: 2px; }
+      .contact-icon { width: 28px; height: 28px; border-radius: 7px; }
+      .contact-icon svg { width: 14px; height: 14px; }
+
+      /* ── Body: single column, no grid ── */
+      .page-body {
+        display: block;
+        padding: 14px 0 0;
+      }
+
+      .main-col {
+        display: block;
+        width: 100%;
+      }
+
+      .main-col section + section {
+        margin-top: 28px;
+      }
+
+      /* ── Summary ── */
+      .summary-card { padding: 0 !important; }
+      .summary-card p { font-size: 0.87rem; line-height: 1.6; }
+      .summary-card p + p { margin-top: 8px; }
+
+      /* ── Section headings ── */
+      .section-label {
+        margin-bottom: 3px;
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+      .section-title {
+        margin-bottom: 8px;
+        break-after: avoid;
+        page-break-after: avoid;
+      }
+
+      /* ── Experience cards ── */
+      .experience-stack {
+        display: block;
+        break-before: avoid;
+        page-break-before: avoid;
+      }
+
+      .job-card {
+        box-shadow: none !important;
+        border: 1px solid var(--border) !important;
+        border-radius: 12px !important;
+        break-inside: avoid;
+        page-break-inside: avoid;
+        transform: none !important;
+        padding: 14px 18px;
+        margin-bottom: 8px;
+      }
+
+      /* ── Achievements ── */
+      details, details > * { display: block !important; }
+      .achievements { margin-top: 8px; padding-top: 8px; }
+      .achievements summary::before { display: none; }
+      .achievement-list { margin-top: 6px; }
+      .achievement-list li { font-size: 0.85rem; }
+
+      .job-title { font-size: 1rem; }
+      .job-company { font-size: 0.82rem; }
+      .job-date { font-size: 0.72rem; padding: 4px 10px; }
+      .job-top { margin-bottom: 10px; }
+      .job-bullets { gap: 5px; }
+      .job-bullets li { font-size: 0.85rem; }
+
+      /* ── Side cards ── */
+      .side-col {
+        display: flex;
+        flex-direction: row;
+        flex-wrap: wrap;
+        gap: 10px;
+        margin-top: 32px;
+        align-items: stretch;
+      }
+
+      .side-card {
+        box-shadow: none !important;
+        border-radius: 12px !important;
+        padding: 14px 18px;
+        break-inside: avoid;
+        page-break-inside: avoid;
+        margin-bottom: 0;
+      }
+
+      /* Skills — full width row */
+      .side-card:nth-child(1) {
+        flex: 0 0 100%;
+      }
+
+      /* Languages, Certifications, Education — equal width, equal height */
+      .side-card:nth-child(n+2) {
+        flex: 1 1 0;
+      }
+
+      .side-card .section-label { font-size: 0.65rem; margin-bottom: 3px; }
+      .side-card .section-title { font-size: 0.88rem; margin-bottom: 10px; }
+
+      .pill { font-size: 0.75rem; padding: 4px 10px; }
+      .pill-cloud { gap: 6px; }
+
+      .lang-list { gap: 6px; }
+      .lang-name { font-size: 0.8rem; }
+      .lang-level { font-size: 0.65rem; padding: 2px 7px; }
+
+      .cert-list { gap: 6px; }
+      .cert-list li { font-size: 0.78rem; }
+
+      .edu-card { padding: 10px 12px; }
+      .edu-degree { font-size: 0.8rem; }
+      .edu-school { font-size: 0.75rem; }
+      .edu-year { font-size: 0.72rem; }
+    }
+
+    /* ── RESPONSIVE ── */
+    @media (max-width: 860px) {
+      .page-header { padding: 40px 24px 32px; }
+      .header-contact { align-items: flex-start; }
+      .page-body { grid-template-columns: 1fr; padding: 24px; }
+    }
+
+    @media (max-width: 600px) {
+      .page-header { flex-direction: column; gap: 24px; }
+    }
+  </style>
+</head>
+<body>
+
+  <!-- ── HEADER ── -->
+  <header class="page-header">
+    <div class="header-name">
+      <h1>Valeria <span>Nechay</span></h1>
+      <p class="header-role">Talent Partner &amp; People Operations</p>
+    </div>
+
+    <div class="header-contact">
+      <a href="mailto:valerienotea@gmail.com" class="contact-link" title="valerienotea@gmail.com">
+        <span class="contact-icon">
+          <svg viewBox="0 0 20 20"><path d="M2.003 5.884L10 9.882l7.997-3.998A2 2 0 0016 4H4a2 2 0 00-1.997 1.884z"/><path d="M18 8.118l-8 4-8-4V14a2 2 0 002 2h12a2 2 0 002-2V8.118z"/></svg>
+        </span>
+      </a>
+      <a href="https://linkedin.com/in/valeria-niachai" target="_blank" class="contact-link" title="linkedin.com/in/valeria-niachai">
+        <span class="contact-icon">
+          <svg viewBox="0 0 24 24"><path d="M20.447 20.452h-3.554v-5.569c0-1.328-.027-3.037-1.852-3.037-1.853 0-2.136 1.445-2.136 2.939v5.667H9.351V9h3.414v1.561h.046c.477-.9 1.637-1.85 3.37-1.85 3.601 0 4.267 2.37 4.267 5.455v6.286zM5.337 7.433a2.062 2.062 0 01-2.063-2.065 2.064 2.064 0 112.063 2.065zm1.782 13.019H3.555V9h3.564v11.452zM22.225 0H1.771C.792 0 0 .774 0 1.729v20.542C0 23.227.792 24 1.771 24h20.451C23.2 24 24 23.227 24 22.271V1.729C24 .774 23.2 0 22.222 0h.003z"/></svg>
+        </span>
+      </a>
+      <a href="https://t.me/santa_valeria" target="_blank" class="contact-link" title="t.me/santa_valeria">
+        <span class="contact-icon">
+          <svg viewBox="0 0 24 24"><path d="M11.944 0A12 12 0 0 0 0 12a12 12 0 0 0 12 12 12 12 0 0 0 12-12A12 12 0 0 0 12 0a12 12 0 0 0-.056 0zm4.962 7.224c.1-.002.321.023.465.14a.506.506 0 0 1 .171.325c.016.093.036.306.02.472-.18 1.898-.962 6.502-1.36 8.627-.168.9-.499 1.201-.82 1.23-.696.065-1.225-.46-1.9-.902-1.056-.693-1.653-1.124-2.678-1.8-1.185-.78-.417-1.21.258-1.91.177-.184 3.247-2.977 3.307-3.23.007-.032.014-.15-.056-.212s-.174-.041-.249-.024c-.106.024-1.793 1.14-5.061 3.345-.48.33-.913.49-1.302.48-.428-.008-1.252-.241-1.865-.44-.752-.245-1.349-.374-1.297-.789.027-.216.325-.437.893-.663 3.498-1.524 5.83-2.529 6.998-3.014 3.332-1.386 4.025-1.627 4.476-1.635z"/></svg>
+        </span>
+      </a>
+    </div>
+  </header>
+
+  <!-- ── BODY ── -->
+  <div class="page-body">
+
+    <!-- ── MAIN COLUMN ── -->
+    <div class="main-col">
+
+      <!-- Summary -->
+      <section>
+        <span class="section-label">About</span>
+        <div class="summary-card">
+          <p>Talent Acquisition and HR professional with <strong>4.5 years of experience</strong> in full-cycle tech recruiting across European and Eastern European markets, including building and scaling HR functions from scratch.</p>
+          <p>Scaled a digital agency team <strong>5x within a year</strong> as the first HR hire, owning recruitment and people operations end-to-end. Prior to that, spent 3 years in full-cycle tech recruiting at a large international company.</p>
+          <p>Partner directly with founders and leadership teams, combining <strong>hands-on recruiting expertise</strong> with <strong>AI-driven workflows</strong> to improve hiring efficiency and scale HR operations.</p>
+        </div>
+      </section>
+
+      <!-- Experience -->
+      <section>
+        <span class="section-label">Experience</span>
+        <h2 class="section-title">Professional Journey</h2>
+        <div class="experience-stack">
+
+          <div class="job-card">
+            <div class="job-top">
+              <div>
+                <p class="job-title">HR &amp; Talent Partner</p>
+                <p class="job-company">Foursets — Webflow Premium Partner (digital agency)</p>
+              </div>
+              <span class="job-date">Jan 2025 – Apr 2026</span>
+            </div>
+            <ul class="job-bullets">
+              <li>Joined as the first and only HR hire. Built the HR function from scratch and scaled the team 5x in twelve months.</li>
+              <li>Designed and rolled out the full HR stack: hiring policy, onboarding, vacation policy, 360° performance review framework.</li>
+              <li>Owned end-to-end recruitment for tech, design and marketing roles, from intake with the CEO through offer and onboarding.</li>
+              <li>Set up the HR ops infrastructure across Google Suite, ClickUp, and Notion, with AI-assisted workflows (ChatGPT, Claude, Gemini, AI Notetakers) that saved up to 11 hours per week.</li>
+              <li>Ran compensation analytics, salary benchmarking, and grading to keep hiring decisions data-driven.</li>
+              <li>Implemented coaching-based 1:1 meetings, acting as a people partner to both leadership and team members.</li>
+              <li>Ran two company-wide team events and internal education sessions.</li>
+            </ul>
+          </div>
+
+          <div class="job-card">
+            <div class="job-top">
+              <div>
+                <p class="job-title">Technical Recruiter → Talent Acquisition Business Partner</p>
+                <p class="job-company">Seavus / Qinshift (now Avenga, global outsourcing, 6,000+ people)</p>
+              </div>
+              <span class="job-date">Sep 2021 – Nov 2024</span>
+            </div>
+            <ul class="job-bullets">
+              <li>Hired tech professionals across frontend, backend, QA, DevOps at mid, senior, and lead levels, mostly through selective recruiting and headhunting.</li>
+              <li>Owned full recruitment lifecycle across 5+ European markets (Poland, Moldova, Turkey, Sweden, Switzerland) using Boolean and X-ray sourcing.</li>
+              <li>Designed and delivered Boolean and X-ray search training for the global TA team.</li>
+              <li>Onboarded into a new ATS (TeamTailor) and LinkedIn Recruiter without a productivity dip.</li>
+              <li>Built strong, durable relationships with hiring managers and candidates. Bonus skill: keeping the team sane with the right joke at the right moment.</li>
+            </ul>
+          </div>
+
+          <div class="job-card">
+            <div class="job-top">
+              <div>
+                <p class="job-title">Copywriter</p>
+                <p class="job-company">Itransition Group</p>
+              </div>
+              <span class="job-date">Jul 2019 – Sep 2021</span>
+            </div>
+            <ul class="job-bullets">
+              <li>Wrote 40+ long-form articles (90k+ words) on Salesforce, SAP, CX, and data analytics. Useful context I now lean on when recruiting for enterprise tech roles.</li>
+            </ul>
+          </div>
+
+          <div class="job-card">
+            <div class="job-top">
+              <div>
+                <p class="job-title">Copywriter &amp; Marketing Specialist</p>
+                <p class="job-company">SEO PowerSuite</p>
+              </div>
+              <span class="job-date">Jul 2017 – May 2019</span>
+            </div>
+            <ul class="job-bullets">
+              <li>Content for blogs and landing pages, email marketing campaigns (Mailchimp, GetResponse) with A/B testing, and managing website localization across multiple languages.</li>
+            </ul>
+          </div>
+
+          <div class="job-card">
+            <div class="job-top">
+              <div>
+                <p class="job-title">International Contacts Coordinator &amp; Translator</p>
+                <p class="job-company">ARMTEK</p>
+              </div>
+              <span class="job-date">Jul 2013 – Jul 2017</span>
+            </div>
+            <ul class="job-bullets">
+              <li>Managed 100+ business accounts in EN and RU. Translated contracts and technical documents, interpreted at international meetings and exhibitions.</li>
+            </ul>
+          </div>
+
+        </div>
+      </section>
+
+    </div><!-- /main-col -->
+
+    <!-- ── SIDE COLUMN ── -->
+    <div class="side-col">
+
+      <!-- Skills -->
+      <div class="side-card">
+        <span class="section-label">Expertise</span>
+        <h2 class="section-title">Core Skills</h2>
+        <div class="pill-cloud">
+          <span class="pill accent">Full-cycle recruiting</span>
+          <span class="pill accent">Hiring process design</span>
+          <span class="pill">Cross-functional hiring</span>
+          <span class="pill">Boolean &amp; X-ray search</span>
+          <span class="pill">ATS &amp; workflow setup</span>
+          <span class="pill">Founder &amp; leadership partnership</span>
+          <span class="pill">AI-augmented recruiting</span>
+          <span class="pill">People ops &amp; onboarding</span>
+          <span class="pill">Performance reviews</span>
+          <span class="pill">1:1 meetings</span>
+        </div>
+      </div>
+
+      <!-- Languages -->
+      <div class="side-card">
+        <span class="section-label">Languages</span>
+        <ul class="lang-list">
+          <li class="lang-item">
+            <span class="lang-name">Belarusian</span>
+            <span class="lang-level native">Native</span>
+          </li>
+          <li class="lang-item">
+            <span class="lang-name">Russian</span>
+            <span class="lang-level native">Native</span>
+          </li>
+          <li class="lang-item">
+            <span class="lang-name">English</span>
+            <span class="lang-level">C1</span>
+          </li>
+          <li class="lang-item">
+            <span class="lang-name">Spanish</span>
+            <span class="lang-level">A1</span>
+          </li>
+          <li class="lang-item">
+            <span class="lang-name">Italian</span>
+            <span class="lang-level">A1</span>
+          </li>
+        </ul>
+      </div>
+
+      <!-- Certifications -->
+      <div class="side-card">
+        <span class="section-label">Certifications</span>
+        <ul class="cert-list">
+          <li>ICU Individual Coaching Module</li>
+          <li>Management Role Adaptation — Veronika Koppek</li>
+          <li>Modern Recruiter — Mike Pritula</li>
+          <li>HR Basics Training — Shirkina School</li>
+        </ul>
+      </div>
+
+      <!-- Education -->
+      <div class="side-card">
+        <span class="section-label">Education</span>
+        <div class="edu-card">
+          <p class="edu-degree">BA — Language Interpretation &amp; Translation, Linguistics</p>
+          <p class="edu-school">Minsk State Linguistic University</p>
+          <p class="edu-year">2008 – 2013</p>
+        </div>
+      </div>
+
+    </div><!-- /side-col -->
+
+  </div><!-- /page-body -->
+
+</body>
+</html>
